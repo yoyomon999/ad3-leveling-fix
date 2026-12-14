@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.DS_Store
+ad3/bed_tests.json
+ad3/ad3_mesh_before_round*.json
+ad3/.print_state.json
+ad3/printer_ip.txt
+finder-rush-mips*
+*.tgz
+ad3_backup_*/
+usb-out/
+.claude/
