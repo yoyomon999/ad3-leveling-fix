@@ -59,6 +59,26 @@ you through printing and rating the first test.
   from their neighbours.
 - Full details: `docs/how-it-works.md`.
 
+## Optional: firmware patches
+
+The bed map above works with the printer's own 9-point correction switched off, and that's
+all most people need. If you'd rather also get the printer's own correction working properly
+(for example to use it as a quick coarse levels before the map, or just because you prefer
+the touchscreen flow), `firmware/` has three small, optional patches for that correction's
+own bugs:
+
+- **Fade by height, not move count** — stock fades out the correction after 10 Z changes in
+  the file, which a slicer's z-hops burn through in seconds; the patch fades it by actual
+  height instead.
+- **Finer calibration arrows** — 0.02 mm per tap instead of 0.1 mm.
+- **Honest front-middle point** — stock throws away the measured front-middle calibration
+  point and substitutes an average of the front corners; the patch keeps what you measured.
+
+These patch the printer's main program only (never the motion board, kernel, or startup
+script), and only for the Adventurer 3 Lite on firmware 1.2.5 — the build script checks and
+refuses anything else. See `firmware/README.md` for install/undo steps and `firmware/FINDINGS.md`
+for how all of this was worked out.
+
 ## Rating
 
 | Rating | Means |
